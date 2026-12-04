@@ -225,7 +225,7 @@ A metric scores a typed output against the target, matched by patient id. Each d
 
 `kalecancer.interpret.attention` returns the attention weight of each patch, joined with its coordinates, so weights can be mapped back onto slides, and `attention_heatmap` and `overlay_on_slide` draw them. Attention shows what the pooling step relied on, not causal importance.
 
-The other tools re-score a fitted pipeline with any metric on perturbed data, so a positive value always means the input helps. `permutation_importance` and `feature_shapley` perturb the columns of one `Tabular` modality. `leave_one_out_ablation` and `modality_shapley` mark modalities absent, so they need a fusion method that can still predict without one, such as `MaskedMean`; `LateFusion` is not supported yet. `patient_report` combines them for single patients of a Cox model: risk, its percentile in the cohort, survival curve, modality and feature contributions, and top-attended patches.
+The other tools re-score a fitted pipeline with any metric on perturbed data, so a positive value always means the input helps. `permutation_importance` and `feature_shapley` perturb the columns of one `Tabular` modality. `leave_one_out_ablation` and `modality_shapley` mark modalities absent, so they need a fusion method that can still predict without one, such as `MaskedMean`; `LateFusion` is not supported yet. `patient_report` combines them for single patients of a Cox model: risk, its percentile in the cohort, survival curve, modality and feature contributions, and top-attended patches. Each report's `frame` is a one-column table of those numbers, so `pd.concat([r.frame for r in reports], axis=1)` puts patients side by side.
 
 ---
 

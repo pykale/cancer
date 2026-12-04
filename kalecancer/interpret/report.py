@@ -362,6 +362,31 @@ class PatientReport:
     top_patches: pd.DataFrame | None
     metadata: dict
 
+    @property
+    def frame(self) -> pd.DataFrame:
+        """This report as a one-column table, the column named by ``patient_id``.
+
+        Rows are ``log-hazard`` (``risk``), ``risk percentile``, then one row per modality
+        (``modality: <name>``) and per clinical feature (``feature: <name>``), then, when ``survival`` was
+        computed, one row per requested time (``survival at <time>``). ``top_patches`` and ``metadata`` do not fit
+        one column per patient and are left out.
+
+        Put several patients side by side with ``pd.concat([report.frame for report in reports], axis=1)``.
+
+        Returns:
+            A ``DataFrame`` with one column of floats.
+        """
+        values: dict[str, float] = {
+            "log-hazard": float(self.risk),
+            "risk percentile": float(self.risk_percentile),
+            **self.modality_contributions.add_prefix("modality: ").astype(float).to_dict(),
+            **self.feature_contributions.add_prefix("feature: ").astype(float).to_dict(),
+        }
+        if self.survival is not None:
+            for time, survival in zip(self.survival["time"], self.survival["survival"], strict=True):
+                values[f"survival at {time:g}"] = float(survival)
+        return pd.DataFrame({self.patient_id: pd.Series(values, dtype=float)})
+
 
 def patient_report(
     pipeline: Pipeline,

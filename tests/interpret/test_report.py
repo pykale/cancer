@@ -126,6 +126,40 @@ def test_survival_is_none_without_survival_times_and_populated_with_them(fitted)
     assert (with_times.survival["survival"].diff().dropna() <= 0).all()
 
 
+def test_frame_tabulates_one_report_and_concatenates_across_patients(fitted):
+    """``PatientReport.frame`` replaces the boilerplate from issue #36."""
+    pipe, _train, test = fitted
+    pids = list(test.ids[:2])
+    times = [float(t) for t in np.quantile(test.target.frame.loc[test.ids, "time"], [0.3, 0.6])]
+    reports = patient_report(pipe, test, pids, survival_times=times)
+
+    frame = reports[0].frame
+    expected = pd.DataFrame(
+        {
+            reports[0].patient_id: {
+                "log-hazard": reports[0].risk,
+                "risk percentile": reports[0].risk_percentile,
+                **reports[0].modality_contributions.add_prefix("modality: ").to_dict(),
+                **reports[0].feature_contributions.add_prefix("feature: ").to_dict(),
+                **{f"survival at {t:g}": s for t, s in zip(times, reports[0].survival["survival"], strict=True)},
+            }
+        }
+    ).astype(float)
+    pd.testing.assert_frame_equal(frame, expected)
+
+    side_by_side = pd.concat([report.frame for report in reports], axis=1)
+    assert list(side_by_side.columns) == pids
+    assert list(side_by_side.index) == list(frame.index)
+
+
+def test_frame_without_survival_times_has_no_survival_rows(fitted):
+    pipe, _train, test = fitted
+    [report] = patient_report(pipe, test, [test.ids[0]])
+
+    assert not any(row.startswith("survival at") for row in report.frame.index)
+    assert report.frame.loc["log-hazard", report.patient_id] == pytest.approx(report.risk)
+
+
 def test_top_patches_has_at_most_top_k_rows_sorted_by_attention(fitted):
     pipe, _train, test = fitted
 
