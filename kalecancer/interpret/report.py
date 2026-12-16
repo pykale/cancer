@@ -364,28 +364,33 @@ class PatientReport:
 
     @property
     def frame(self) -> pd.DataFrame:
-        """This report as a one-column table, the column named by ``patient_id``.
+        """This report as a one-row table, indexed by ``patient_id`` (index name ``id``).
 
-        Rows are ``log-hazard`` (``risk``), ``risk percentile``, then one row per modality
-        (``modality: <name>``) and per clinical feature (``feature: <name>``), then, when ``survival`` was
-        computed, one row per requested time (``survival at <time>``). ``top_patches`` and ``metadata`` do not fit
-        one column per patient and are left out.
+        Columns have two levels: ``("risk", "log-hazard")`` and ``("risk", "percentile")``, then
+        ``("modality", <name>)`` per modality and ``("feature", <name>)`` per clinical feature, then, when
+        ``survival`` was computed, ``("survival", <time>)`` per requested time, keyed by the time itself. ``top_patches``
+        and ``metadata`` do not fit one row per patient and are left out.
 
-        Put several patients side by side with ``pd.concat([report.frame for report in reports], axis=1)``.
+        Stack several patients with ``pd.concat([report.frame for report in reports])``.
 
         Returns:
-            A ``DataFrame`` with one column of floats.
+            A one-row ``DataFrame`` of floats.
         """
-        values: dict[str, float] = {
-            "log-hazard": float(self.risk),
-            "risk percentile": float(self.risk_percentile),
-            **self.modality_contributions.add_prefix("modality: ").astype(float).to_dict(),
-            **self.feature_contributions.add_prefix("feature: ").astype(float).to_dict(),
+        values: dict[tuple[str, str | float], float] = {
+            ("risk", "log-hazard"): float(self.risk),
+            ("risk", "percentile"): float(self.risk_percentile),
+            **{("modality", name): float(value) for name, value in self.modality_contributions.items()},
+            **{("feature", name): float(value) for name, value in self.feature_contributions.items()},
         }
         if self.survival is not None:
             for time, survival in zip(self.survival["time"], self.survival["survival"], strict=True):
-                values[f"survival at {time:g}"] = float(survival)
-        return pd.DataFrame({self.patient_id: pd.Series(values, dtype=float)})
+                values["survival", float(time)] = float(survival)
+        return pd.DataFrame(
+            [list(values.values())],
+            index=pd.Index([self.patient_id], name="id"),
+            columns=pd.MultiIndex.from_tuples(list(values)),
+            dtype=float,
+        )
 
 
 def patient_report(
