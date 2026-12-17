@@ -362,6 +362,36 @@ class PatientReport:
     top_patches: pd.DataFrame | None
     metadata: dict
 
+    @property
+    def frame(self) -> pd.DataFrame:
+        """This report as a one-row table, indexed by ``patient_id`` (index name ``id``).
+
+        Columns have two levels: ``("risk", "log-hazard")`` and ``("risk", "percentile")``, then
+        ``("modality", <name>)`` per modality and ``("feature", <name>)`` per clinical feature, then, when
+        ``survival`` was computed, ``("survival", <time>)`` per requested time, keyed by the time itself. ``top_patches``
+        and ``metadata`` do not fit one row per patient and are left out.
+
+        Stack several patients with ``pd.concat([report.frame for report in reports])``.
+
+        Returns:
+            A one-row ``DataFrame`` of floats.
+        """
+        values: dict[tuple[str, str | float], float] = {
+            ("risk", "log-hazard"): float(self.risk),
+            ("risk", "percentile"): float(self.risk_percentile),
+            **{("modality", name): float(value) for name, value in self.modality_contributions.items()},
+            **{("feature", name): float(value) for name, value in self.feature_contributions.items()},
+        }
+        if self.survival is not None:
+            for time, survival in zip(self.survival["time"], self.survival["survival"], strict=True):
+                values["survival", float(time)] = float(survival)
+        return pd.DataFrame(
+            [list(values.values())],
+            index=pd.Index([self.patient_id], name="id"),
+            columns=pd.MultiIndex.from_tuples(list(values)),
+            dtype=float,
+        )
+
 
 def patient_report(
     pipeline: Pipeline,
