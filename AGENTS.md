@@ -4,7 +4,7 @@ Instructions for coding agents working in this repository.
 
 ## Setup and commands
 
-Python 3.11 or 3.12, managed with [uv](https://docs.astral.sh/uv/) against the committed `uv.lock`.
+Python 3.11, 3.12 or 3.13, managed with [uv](https://docs.astral.sh/uv/) against the committed `uv.lock`.
 
 | Task | Command |
 | --- | --- |
