@@ -1875,17 +1875,21 @@ wheels = [
 
 [[package]]
 name = "openslide-python"
-version = "1.4.6"
+version = "1.4.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pillow" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/76/64718cf7c8e297db2c7e5e6a204795d74541f1ba9da7bf5be85155f20d81/openslide_python-1.4.6.tar.gz", hash = "sha256:5df25a68507c7574b219b548f814b088ade8e04c36990c1472813ee16797bfb1", size = 430943, upload-time = "2026-06-08T01:12:39.6Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4d/b3/83f1a3d593f3e2a0c569ec284881eafed3424819342ea41b599c2433adbf/openslide_python-1.4.7.tar.gz", hash = "sha256:730fed798de683b00c8ef4d956f3d429cc02f2c449eb0d58944e1769ba7983cc", size = 443116, upload-time = "2026-10-24T00:41:41.766Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/22/7b5609514102fb3e02e4f8b87a58c1ce2f2b5bb0734462728ffc473f1fa7/openslide_python-1.4.6-cp311-abi3-macosx_10_9_universal2.whl", hash = "sha256:6d58a97324b3c42ef65085329bffa346a30d5607359a82c983faebc54750fc43", size = 33102, upload-time = "2026-06-08T01:12:26.467Z" },
-    { url = "https://files.pythonhosted.org/packages/89/be/7abab64f5dc53af384614f43ee2e5fab2b505cbb6d4c561172457d624eab/openslide_python-1.4.6-cp311-abi3-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:59caee04d657cccc88457148a34a507d492fd4ce9c7bcc16fca7d3bbd0a77fa0", size = 36748, upload-time = "2026-06-08T01:12:27.494Z" },
-    { url = "https://files.pythonhosted.org/packages/49/f2/fb9c87f34a740102ac18748bdc8908f29593878bf9eb5e4f76961f2d875a/openslide_python-1.4.6-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:dd637eccfc051da0b263a966ff8763f6791abb1c68ca08fc0b29062e91cbe6d1", size = 37306, upload-time = "2026-06-08T01:12:28.574Z" },
-    { url = "https://files.pythonhosted.org/packages/42/95/f49de157f4cf503a9bc2eafcf4a2351fffdeb95fee4c17caf63fb4cda7cf/openslide_python-1.4.6-cp311-abi3-win_amd64.whl", hash = "sha256:0c2655e668e467c6fd8db0147924f9753f053586304f5b775e56019a02adee8f", size = 35278, upload-time = "2026-06-08T01:12:29.73Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/89/d688f82abf25a1cd8f615e62e5ac69e310d7f9f263ec645509dfd262ac62/openslide_python-1.4.7-cp311-abi3-macosx_10_9_universal2.whl", hash = "sha256:0cc6f1b2e42e8c1b17144f8c00183b560d2330ecb0a118f50ec9e059fd896c30", size = 33161, upload-time = "2026-10-24T00:41:22.198Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/25/4a971c31c4147fe05e22eb7e87c8a1fcca8257e53b8ffa1aeadbb3d00b63/openslide_python-1.4.7-cp311-abi3-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:bb66b14d7f2b44f3a51c8f8f1f2024ec50748d2b57958468e07814c1f0099fcd", size = 36808, upload-time = "2026-10-24T00:41:23.418Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/78/1ea25717f6b3e9cb3af10cdfa9c5de7ee1c071efe48e1e710ebf75336235/openslide_python-1.4.7-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:88d44ff85ac0a45ff170268c11db3c1a019dd47540b442be58f111b60e22a1a7", size = 37364, upload-time = "2026-10-24T00:41:24.818Z" },
+    { url = "https://files.pythonhosted.org/packages/57/ac/c1bfa1a66762731af2782938ed2846da342ed7855a1a5260abdd0ed37eea/openslide_python-1.4.7-cp311-abi3-win_amd64.whl", hash = "sha256:d801cac467fed7af86cddd5b5e932ac9e37dd31a14e596d4328345c59b47ee90", size = 34678, upload-time = "2026-10-24T00:41:26.051Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/6e/e94d966dfbd6d5eebdff24e5728332954104ef2d24a878a2c21f3ea108b3/openslide_python-1.4.7-cp315-abi3.abi3t-macosx_10_15_universal2.whl", hash = "sha256:34f8f8fea57d001eb71a9e6662d85383d3952596d1ac522dec0eaddc2068f1de", size = 33963, upload-time = "2026-10-24T00:41:36.811Z" },
+    { url = "https://files.pythonhosted.org/packages/81/5d/aa8a87cda22d64378b003d4e00caa77fcb790963f673718fa5749510b202/openslide_python-1.4.7-cp315-abi3.abi3t-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:b294d259d6fb94f2bc7d575948977b22e11d1a3811aa0e31bf6bf9d0fc8501c8", size = 36860, upload-time = "2026-10-24T00:41:38.004Z" },
+    { url = "https://files.pythonhosted.org/packages/78/bd/b14ace986fd5ee9b041c7810fba92c0dbc9a9b040a37d67a31a566f31eab/openslide_python-1.4.7-cp315-abi3.abi3t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:3cdb40eb788747a7887e3580b0b5c37299e8c7fbda04448f632ff44a811af12a", size = 37444, upload-time = "2026-10-24T00:41:39.176Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/9b/0887b441984d0eb2ee1086a88648263bf76afdd36ace6461e46dc57f4ef3/openslide_python-1.4.7-cp315-abi3.abi3t-win_amd64.whl", hash = "sha256:1003842a47ef41316d3091c6e008d68a6f1aea15b57b8b4f052dcfe4e009a0dc", size = 34945, upload-time = "2026-10-24T00:41:40.308Z" },
 ]
 
 [[package]]
