@@ -8,7 +8,7 @@ Before contributing it is good to understand the libraries use case. See the [qu
 
 ## Set up
 
-Use Python 3.11 or 3.12 with [uv](https://docs.astral.sh/uv/), which installs the exact versions in `uv.lock`:
+Use Python 3.11, 3.12 or 3.13 with [uv](https://docs.astral.sh/uv/), which installs the exact versions in `uv.lock`:
 
 ```bash
 uv sync --all-extras
