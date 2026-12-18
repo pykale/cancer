@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
         installer: [uv, pip] # test uv and pip
         include:
           # uv installs the exact versions in uv.lock into .venv, which is put on PATH for the later steps.
